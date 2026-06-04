@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لغة البرمجة باسكاليلانغ | الإحساس الموسيقي يلتقي بقوة الكود</title>
+    
+    <!-- Google Fonts for JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Modern CSS Reset & Core Design System */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-main: hsl(260, 30%, 8%);
+            --bg-surface: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: hsl(0, 0%, 95%);
+            --text-secondary: hsl(260, 10%, 75%);
+            --gold: hsl(45, 80%, 55%);
+            --gold-glow: hsl(45, 90%, 45%);
+            --magenta: hsl(330, 85%, 60%);
+            --magenta-glow: hsl(330, 90%, 50%);
+            --purple-grad: linear-gradient(135deg, hsl(270, 70%, 45%), hsl(320, 80%, 50%));
+            --gold-grad: linear-gradient(135deg, hsl(45, 80%, 55%), hsl(25, 90%, 50%));
+            --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background Glows */
+        .glow-sphere {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.35;
+            pointer-events: none;
+        }
+        
+        #glow-1 {
+            top: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--magenta), transparent);
+        }
+        
+        #glow-2 {
+            top: 40%;
+            left: -10%;
+            width: 45vw;
+            height: 45vw;
+            background: radial-gradient(circle, var(--gold), transparent);
+        }
+
+        #glow-3 {
+            bottom: -5%;
+            right: 15%;
+            width: 40vw;
+            height: 40vw;
+            background: radial-gradient(circle, var(--purple-grad), transparent);
+        }
+
+        /* Glassmorphism Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(14, 10, 26, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 2rem;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .logo i {
+            background: var(--purple-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            font-family: var(--font-ui);
+            font-weight: 900;
+            background: linear-gradient(to left, var(--text-primary), var(--magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 0.3rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--magenta);
+            transition: var(--transition-smooth);
+        }
+
+        nav a:hover {
+            color: var(--text-primary);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            background: var(--purple-grad);
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(217, 30, 108, 0.3);
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 30, 108, 0.5);
+            color: white;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 0 6rem;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .badge {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            color: var(--gold);
+            font-weight: 600;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--magenta) 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 580px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--purple-grad);
+            color: white;
+            box-shadow: 0 8px 30px rgba(217, 30, 108, 0.35);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(217, 30, 108, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .hero-image-container {
+            flex: 0.8;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-frame {
+            position: relative;
+            border-radius: 24px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .hero-frame::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, transparent, var(--magenta), transparent);
+            animation: border-rotate 6s linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-img-inner {
+            position: relative;
+            z-index: 2;
+            background: var(--bg-main);
+            border-radius: 16px;
+            overflow: hidden;
+            display: block;
+        }
+
+        .hero-img {
+            max-width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            border-radius: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .hero-frame:hover .hero-img {
+            transform: scale(1.03);
+        }
+
+        @keyframes border-rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Intro Section */
+        .intro-section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 900;
+            background: linear-gradient(to left, var(--text-primary), var(--magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .intro-grid {
+            display: flex;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .intro-image-container {
+            flex: 0.9;
+        }
+
+        .intro-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            display: block;
+        }
+
+        .intro-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+
+        .intro-frame:hover .intro-img {
+            transform: scale(1.02);
+        }
+
+        .intro-content {
+            flex: 1.1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .intro-content h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .intro-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .intro-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .intro-feat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            padding: 1.2rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .intro-feat-card:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .intro-feat-card i {
+            color: var(--gold);
+            font-size: 1.4rem;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.6rem;
+            border-radius: 8px;
+        }
+
+        .intro-feat-info h4 {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .intro-feat-info p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Keywords Section */
+        .keywords-section {
+            padding: 6rem 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .keywords-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .kw-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(10px);
+        }
+
+        .kw-card:hover {
+            border-color: rgba(217, 30, 108, 0.3);
+            box-shadow: 0 10px 30px rgba(217, 30, 108, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .kw-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .kw-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            background: linear-gradient(to left, var(--text-primary), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .kw-icon {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem;
+            border-radius: 8px;
+            color: var(--magenta);
+            font-size: 1.2rem;
+        }
+
+        .kw-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .kw-map {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.8rem;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        .kw-map-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .kw-map-val {
+            font-family: var(--font-mono);
+            color: var(--magenta);
+            font-weight: 700;
+            background: rgba(217, 30, 108, 0.08);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        /* Playground / Transpile Simulator */
+        .playground-section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .playground-wrapper {
+            background: rgba(10, 8, 22, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(15px);
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .pg-editor-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .pg-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .pg-title i {
+            color: var(--magenta);
+        }
+
+        .terminal-window {
+            background: #06040c;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .terminal-header {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.8rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .term-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .term-dot-red { background-color: #ff5f56; }
+        .term-dot-yellow { background-color: #ffbd2e; }
+        .term-dot-green { background-color: #27c93f; }
+
+        .terminal-title {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .terminal-code {
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: #d8cce6;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+        }
+
+        /* Syntax colors */
+        .code-keyword { color: #f43f5e; font-weight: 700; }
+        .code-type { color: #f59e0b; }
+        .code-string { color: #10b981; }
+        .code-comment { color: #6b7280; font-style: italic; }
+        .code-fn { color: #3b82f6; }
+        .code-num { color: #a855f7; }
+
+        .pg-target-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .target-selector {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .target-tab {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .target-tab:hover {
+            color: var(--text-primary);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .target-tab.active {
+            background: var(--purple-grad);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(217, 30, 108, 0.2);
+        }
+
+        .transpile-pane {
+            position: relative;
+            background: #06040c;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            min-height: 250px;
+            display: flex;
+        }
+
+        .transpile-code {
+            padding: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.95rem;
+            color: #d8cce6;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+            width: 100%;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .transpile-code.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Target Grid Section */
+        .targets-section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .targets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .target-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: var(--transition-smooth);
+        }
+
+        .target-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: scale(1.03);
+        }
+
+        .target-icon {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .target-info h5 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .target-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: #05040a;
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-links h6 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--magenta);
+            padding-right: 0.3rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--text-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 8rem;
+            }
+
+            .badge {
+                align-self: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .intro-grid {
+                flex-direction: column;
+            }
+
+            .playground-wrapper {
+                flex-direction: column;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Glow Spheres for Background Aesthetics -->
+    <div class="glow-sphere" id="glow-1"></div>
+    <div class="glow-sphere" id="glow-2"></div>
+    <div class="glow-sphere" id="glow-3"></div>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="header-container">
+            <a href="#" class="logo" id="logo">
+                <i class="fa-solid fa-microphone-lines"></i>
+                <span>باسكاليلانغ</span>
+            </a>
+            <nav id="nav-menu">
+                <a href="#intro" id="nav-link-intro">المفهوم</a>
+                <a href="#keywords" id="nav-link-keywords">الكلمات المفتاحية</a>
+                <a href="#playground" id="nav-link-playground">المحرر التفاعلي</a>
+                <a href="#targets" id="nav-link-targets">اللغات المدعومة</a>
+                <a href="https://github.com/mi4874270/pascalelang" target="_blank" class="cta-nav" id="btn-github-nav">جيت هاب <i class="fa-brands fa-github"></i></a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="container hero" id="hero">
+        <div class="hero-content">
+            <div class="badge" id="hero-badge">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> إصدار 1.0.0 المستوحى من باسكال مشعلاني
+            </div>
+            <h1 class="hero-title" id="hero-title">البرمجة بإحساس اللحن وأناقة الكلمة</h1>
+            <p class="hero-desc" id="hero-desc">
+                لغة <strong>باسكاليلانغ</strong> هي لغة برمجة عالية المستوى وعابرة للمنصات، تترجم صياغتها المستوحاة من أعمال الفنانة اللبنانية باسكال مشعلاني إلى 13 لغة برمجية كاملة، بكل مرونة وقوة ودون أي قيود.
+            </p>
+            <div class="hero-btns">
+                <a href="https://github.com/mi4874270/pascalelang" target="_blank" class="btn btn-primary" id="hero-btn-primary">
+                    ابدأ الآن مجاناً <i class="fa-solid fa-circle-down"></i>
+                </a>
+                <a href="#playground" class="btn btn-secondary" id="hero-btn-secondary">
+                    شاهد الترجمة <i class="fa-solid fa-laptop-code"></i>
+                </a>
+            </div>
+        </div>
+        <div class="hero-image-container" id="hero-img-container">
+            <div class="hero-frame">
+                <span class="hero-img-inner">
+                    <img src="pascalemachalani2025_2.jpg" alt="باسكال مشعلاني 2025" class="hero-img" id="hero-main-img">
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Intro Section -->
+    <section class="intro-section" id="intro">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" id="intro-subtitle">المفهوم والرؤية</span>
+                <h2 class="section-title" id="intro-title">الجمال الفني يلتقي بالمنطق البرمجي</h2>
+            </div>
+            
+            <div class="intro-grid">
+                <div class="intro-image-container" id="intro-img-container">
+                    <span class="intro-frame">
+                        <img src="pascalemachalani2025_3.jpg" alt="باسكال مشعلاني تفاصيل فنية" class="intro-img" id="intro-main-img">
+                    </span>
+                </div>
+                <div class="intro-content">
+                    <h3 id="intro-content-title">لماذا باسكاليلانغ؟</h3>
+                    <p id="intro-content-p1">
+                        تعد الفنانة باسكال مشعلاني رمزاً للأناقة والرقي الفني في الموسيقى العربية الكلاسيكية والحديثة. تم تصميم لغة باسكاليلانغ لدمج هذا التراث الجمالي الغني مع المنطق البرمجي الصارم.
+                    </p>
+                    <p id="intro-content-p2">
+                        بدلاً من الصياغات الجافة، تتيح لك باسكاليلانغ كتابة برمجيات ديناميكية سلسة تمثل أغانيها التاريخية. تترجم المنظومة كودك المكتوب باللغة الموسيقية إلى لغات متعددة كالبايثون، الجافا، الرست، وحتي كود شيل الباش (Bash) البرمجي.
+                    </p>
+                    
+                    <div class="intro-features">
+                        <div class="intro-feat-card" id="feat-transpile">
+                            <i class="fa-solid fa-code-fork"></i>
+                            <div class="intro-feat-info">
+                                <h4 id="feat-title-transpile">ترجمة متعددة الأهداف</h4>
+                                <p id="feat-desc-transpile">ترجم أعمالك البرمجية إلى 13 لغة مختلفة بملف مصدر واحد.</p>
+                            </div>
+                        </div>
+                        <div class="intro-feat-card" id="feat-types">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                            <div class="intro-feat-info">
+                                <h4 id="feat-title-types">تكامل ديناميكي شامل</h4>
+                                <p id="feat-desc-types">صياغة مرنة تتجاوز قيود الأنواع الثابتة على جافا وسي بلس بلس ورست.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Keywords Section -->
+    <section class="keywords-section" id="keywords">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" id="kw-subtitle">مفردات الصياغة الموسيقية</span>
+                <h2 class="section-title" id="kw-title">كلمات مفتاحية من نبض الفن</h2>
+            </div>
+            
+            <div class="keywords-grid" id="kw-grid">
+                <!-- Card 1 -->
+                <div class="kw-card">
+                    <div class="kw-header">
+                        <span class="kw-name">sahar_sahar</span>
+                        <div class="kw-icon"><i class="fa-solid fa-play"></i></div>
+                    </div>
+                    <p class="kw-desc">الدالة الرئيسية ونقطة الانطلاق لتنفيذ البرنامج. مستوحاة من ألبوم انطلاقتها الفنية لعام 1991.</p>
+                    <div class="kw-map">
+                        <span class="kw-map-label">المكافئ البرمجي:</span>
+                        <span class="kw-map-val">main()</span>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="kw-card">
+                    <div class="kw-header">
+                        <span class="kw-name">khayala</span>
+                        <div class="kw-icon"><i class="fa-solid fa-signature"></i></div>
+                    </div>
+                    <p class="kw-desc">تعريف متغير ديناميكي قابل للتغيير وإعادة الإسناد. مستوحاة من أغنيتها الشهيرة "خيالة" لعام 2001.</p>
+                    <div class="kw-map">
+                        <span class="kw-map-label">المكافئ البرمجي:</span>
+                        <span class="kw-map-val">let / var</span>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="kw-card">
+                    <div class="kw-header">
+                        <span class="kw-name">nour_el_shams</span>
+                        <div class="kw-icon"><i class="fa-solid fa-lock"></i></div>
+                    </div>
+                    <p class="kw-desc">تعريف الثوابت غير القابلة للتغيير. مستوحاة من النجاح الكبير لأغنية "نور الشمس" لعام 1999.</p>
+                    <div class="kw-map">
+                        <span class="kw-map-label">المكافئ البرمجي:</span>
+                        <span class="kw-map-val">const</span>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="kw-card">
+                    <div class="kw-header">
+                        <span class="kw-name">melhem</span>
+                        <div class="kw-icon"><i class="fa-solid fa-sliders"></i></div>
+                    </div>
+                    <p class="kw-desc">تعريف الدوال الفرعية البرمجية. سميت تقديراً للملحن والموزع الموسيقي اللبناني ملحم أبو شديد.</p>
+                    <div class="kw-map">
+                        <span class="kw-map-label">المكافئ البرمجي:</span>
+                        <span class="kw-map-val">function()</span>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="kw-card">
+                    <div class="kw-header">
+                        <span class="kw-name">daqet_galbi</span>
+                        <div class="kw-icon"><i class="fa-solid fa-heart"></i></div>
+                    </div>
+                    <p class="kw-desc">أمر الطباعة والمخرجات لعرض النتائج في وحدة التحكم. مستوحاة من أغنيتها الحماسية "دقت قلبي".</p>
+                    <div class="kw-map">
+                        <span class="kw-map-label">المكافئ البرمجي:</span>
+                        <span class="kw-map-val">print()</span>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="kw-card">
+                    <div class="kw-header">
+                        <span class="kw-name">jarrib & samah</span>
+                        <div class="kw-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    </div>
+                    <p class="kw-desc">كتلة معالجة الأخطاء والتقاط الاستثناءات (جرّب ثم سامح). تعكس الرقي في تجنب المشاكل والمسامحة.</p>
+                    <div class="kw-map">
+                        <span class="kw-map-label">المكافئ البرمجي:</span>
+                        <span class="kw-map-val">try / catch</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Playground Section -->
+    <section class="playground-section" id="playground">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" id="pg-subtitle">شاهد الكود قيد العمل</span>
+                <h2 class="section-title" id="pg-title-sec">مترجم الأناقة التفاعلي</h2>
+            </div>
+
+            <div class="playground-wrapper">
+                <div class="pg-editor-side">
+                    <div class="pg-title"><i class="fa-solid fa-microphone"></i> كود باسكاليلانغ (.paslang)</div>
+                    <div class="terminal-window">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="term-dot term-dot-red"></span>
+                                <span class="term-dot term-dot-yellow"></span>
+                                <span class="term-dot term-dot-green"></span>
+                            </div>
+                            <span class="terminal-title">program.paslang</span>
+                        </div>
+                        <div class="terminal-code">
+<span class="code-keyword">melhem</span> <span class="code-fn">sahar_sahar</span>() {
+    <span class="code-comment"># تعريف متغير وثابت</span>
+    <span class="code-keyword">khayala</span> stays_up = <span class="code-num">0</span>;
+    <span class="code-keyword">nour_el_shams</span> limit = <span class="code-num">3</span>;
+
+    <span class="code-keyword">sahar</span> (stays_up &lt; limit) {
+        stays_up = stays_up + <span class="code-num">1</span>;
+        <span class="code-fn">daqet_galbi</span>(<span class="code-string">"السهر ليلى... ساعة "</span> + stays_up);
+    }
+
+    <span class="code-keyword">jarrib</span> {
+        <span class="code-keyword">khayala</span> is_love = <span class="code-keyword">akid</span>;
+        <span class="code-fn">hobbi_mesh_haky</span>(is_love == <span class="code-keyword">akid</span>);
+    } <span class="code-keyword">samah</span> (drama) {
+        <span class="code-fn">daqet_galbi</span>(<span class="code-string">"تم تجاوز: "</span> + drama);
+    }
+}</div>
+                    </div>
+                </div>
+
+                <div class="pg-target-side">
+                    <div class="pg-title"><i class="fa-solid fa-arrows-spin"></i> ناتج الترجمة المستهدف</div>
+                    <div class="target-selector" id="target-selector">
+                        <span class="target-tab active" onclick="switchTarget('python')" id="tab-py">Python 🐍</span>
+                        <span class="target-tab" onclick="switchTarget('javascript')" id="tab-js">JS / Node 🌐</span>
+                        <span class="target-tab" onclick="switchTarget('bash')" id="tab-bash">Bash 🐚</span>
+                        <span class="target-tab" onclick="switchTarget('rust')" id="tab-rust">Rust 🦀</span>
+                    </div>
+                    <div class="transpile-pane">
+                        <!-- Python Output -->
+                        <div class="terminal-code transpile-code active" id="code-python">
+<span class="code-keyword">def</span> <span class="code-fn">sahar_sahar</span>():
+    stays_up = <span class="code-num">0</span>
+    limit = <span class="code-num">3</span>
+    <span class="code-keyword">while</span> stays_up &lt; limit:
+        stays_up = _add(stays_up, <span class="code-num">1</span>)
+        <span class="code-fn">print</span>(<span class="code-string">"السهر ليلى... ساعة "</span> + <span class="code-fn">str</span>(stays_up))
+    
+    <span class="code-keyword">try</span>:
+        is_love = <span class="code-keyword">True</span>
+        <span class="code-keyword">assert</span> is_love == <span class="code-keyword">True</span>, <span class="code-string">"Love is not just talk!"</span>
+    <span class="code-keyword">except</span> Exception <span class="code-keyword">as</span> drama:
+        <span class="code-fn">print</span>(<span class="code-string">"تم تجاوز: "</span> + <span class="code-fn">str</span>(drama))
+
+<span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:
+    <span class="code-fn">sahar_sahar</span>()</div>
+
+                        <!-- JS Output -->
+                        <div class="terminal-code transpile-code" id="code-javascript">
+<span class="code-keyword">function</span> <span class="code-fn">sahar_sahar</span>() {
+    <span class="code-keyword">let</span> stays_up = <span class="code-num">0</span>;
+    <span class="code-keyword">const</span> limit = <span class="code-num">3</span>;
+    <span class="code-keyword">while</span> (stays_up &lt; limit) {
+        stays_up = stays_up + <span class="code-num">1</span>;
+        console.<span class="code-fn">log</span>(<span class="code-string">"السهر ليلى... ساعة "</span> + stays_up);
+    }
+    <span class="code-keyword">try</span> {
+        <span class="code-keyword">let</span> is_love = <span class="code-keyword">true</span>;
+        <span class="code-keyword">if</span> (!is_love) <span class="code-keyword">throw new</span> <span class="code-type">Error</span>(<span class="code-string">"Assertion failed"</span>);
+    } <span class="code-keyword">catch</span> (drama) {
+        console.<span class="code-fn">log</span>(<span class="code-string">"تم تجاوز: "</span> + drama.message);
+    }
+}
+<span class="code-fn">sahar_sahar</span>();</div>
+
+                        <!-- Bash Output -->
+                        <div class="terminal-code transpile-code" id="code-bash">
+<span class="code-comment">#!/bin/bash</span>
+_exception=<span class="code-string">""</span>
+
+<span class="code-fn">sahar_sahar</span>() {
+  <span class="code-keyword">local</span> stays_up=<span class="code-string">"0"</span>
+  <span class="code-keyword">local</span> limit=<span class="code-string">"3"</span>
+  <span class="code-keyword">while</span> _to_bool <span class="code-string">"$(_lt "$stays_up" "$limit")"</span>; <span class="code-keyword">do</span>
+    stays_up=<span class="code-string">"$(_add "$stays_up" "1")"</span>
+    _daqet_galbi <span class="code-string">"$(_add "السهر ليلى... ساعة " "$stays_up")"</span>
+  <span class="code-keyword">done</span>
+  <span class="code-keyword">while</span> :; <span class="code-keyword">do</span>
+    <span class="code-keyword">local</span> is_love=<span class="code-string">"akid"</span>
+    _hobbi_mesh_haky <span class="code-string">"$(_eq "$is_love" "akid")"</span>
+    <span class="code-keyword">if</span> [ -n <span class="code-string">"$_exception"</span> ]; <span class="code-keyword">then break</span>; <span class="code-keyword">fi</span>
+    <span class="code-keyword">break</span>
+  <span class="code-keyword">done</span>
+  <span class="code-keyword">if</span> [ -n <span class="code-string">"$_exception"</span> ]; <span class="code-keyword">then</span>
+    <span class="code-keyword">local</span> drama=<span class="code-string">"$_exception"</span>
+    _exception=<span class="code-string">""</span>
+    _daqet_galbi <span class="code-string">"$(_add "تم تجاوز: " "$drama")"</span>
+  <span class="code-keyword">fi</span>
+}
+<span class="code-fn">sahar_sahar</span></div>
+
+                        <!-- Rust Output -->
+                        <div class="terminal-code transpile-code" id="code-rust">
+<span class="code-keyword">fn</span> <span class="code-fn">sahar_sahar</span>() -&gt; Val {
+    <span class="code-keyword">let mut</span> stays_up = Val::Int(<span class="code-num">0</span>);
+    <span class="code-keyword">let</span> limit = Val::Int(<span class="code-num">3</span>);
+    <span class="code-keyword">while</span> (stays_up.clone() &lt; limit.clone()).to_bool() {
+        stays_up = stays_up + Val::Int(<span class="code-num">1</span>);
+        <span class="code-fn">daqet_galbi</span>(Val::Str(<span class="code-string">"السهر ليلى... ساعة "</span>.to_string()) + stays_up.clone());
+    }
+    <span class="code-keyword">let</span> try_res = std::panic::catch_unwind(|| {
+        <span class="code-keyword">let mut</span> is_love = Val::Bool(<span class="code-keyword">true</span>);
+        _assert(is_love == Val::Bool(<span class="code-keyword">true</span>));
+    });
+    <span class="code-keyword">if let</span> Err(e) = try_res {
+        <span class="code-keyword">let</span> drama = Val::Str(extract_error_message(e));
+        <span class="code-fn">daqet_galbi</span>(Val::Str(<span class="code-string">"تم تجاوز: "</span>.to_string()) + drama);
+    }
+    Val::Null
+}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Grid Section -->
+    <section class="targets-section" id="targets">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle" id="targets-subtitle">قوة المترجم الشامل</span>
+                <h2 class="section-title" id="targets-title">13 لغة مستهدفة بملف واحد</h2>
+            </div>
+
+            <div class="targets-grid" id="targets-grid">
+                <!-- Python -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-brands fa-python"></i></div>
+                    <div class="target-info">
+                        <h5>Python</h5>
+                        <p>بايثون 3.x القياسي</p>
+                    </div>
+                </div>
+                <!-- JS -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-brands fa-node-js"></i></div>
+                    <div class="target-info">
+                        <h5>JavaScript</h5>
+                        <p>نود جي إس وبيئات الويب</p>
+                    </div>
+                </div>
+                <!-- TS -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-cube"></i></div>
+                    <div class="target-info">
+                        <h5>TypeScript</h5>
+                        <p>تايب سكريبت المرن</p>
+                    </div>
+                </div>
+                <!-- Go -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <div class="target-info">
+                        <h5>Go</h5>
+                        <p>لغة جو القوية</p>
+                    </div>
+                </div>
+                <!-- PHP -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-brands fa-php"></i></div>
+                    <div class="target-info">
+                        <h5>PHP</h5>
+                        <p>بي إتش بي لخدمة الخوادم</p>
+                    </div>
+                </div>
+                <!-- C++ -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="target-info">
+                        <h5>C++</h5>
+                        <p>سي بلس بلس المعياري 20</p>
+                    </div>
+                </div>
+                <!-- Java -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-brands fa-java"></i></div>
+                    <div class="target-info">
+                        <h5>Java</h5>
+                        <p>بيئة جافا الشاملة</p>
+                    </div>
+                </div>
+                <!-- Ruby -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-gem"></i></div>
+                    <div class="target-info">
+                        <h5>Ruby</h5>
+                        <p>روبي الديناميكية السلسة</p>
+                    </div>
+                </div>
+                <!-- Kotlin -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-rocket"></i></div>
+                    <div class="target-info">
+                        <h5>Kotlin</h5>
+                        <p>كوتلن الحديثة</p>
+                    </div>
+                </div>
+                <!-- Rust -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-brands fa-rust"></i></div>
+                    <div class="target-info">
+                        <h5>Rust</h5>
+                        <p>رست الآمن والسريع</p>
+                    </div>
+                </div>
+                <!-- C# -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-windows"></i></div>
+                    <div class="target-info">
+                        <h5>C#</h5>
+                        <p>سي شارب باستخدام Mono</p>
+                    </div>
+                </div>
+                <!-- Dart -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <div class="target-info">
+                        <h5>Dart</h5>
+                        <p>دارت ولغة فلاتر</p>
+                    </div>
+                </div>
+                <!-- Bash -->
+                <div class="target-card">
+                    <div class="target-icon"><i class="fa-solid fa-terminal"></i></div>
+                    <div class="target-info">
+                        <h5>Bash</h5>
+                        <p>كود شيل شاشات الأوامر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-microphone-lines"></i>
+                    <span>باسكاليلانغ</span>
+                </a>
+                <p>
+                    لغة برمجة متطورة صُممت بقلب وروح اللحن والأغنية اللبنانية، لتمكن المطورين من الكتابة بحرية ومرونة وترجمتها لأي بيئة عمل.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h6>روابط سريعة</h6>
+                <ul>
+                    <li><a href="#intro">عن المفهوم</a></li>
+                    <li><a href="#keywords">الكلمات المفتاحية</a></li>
+                    <li><a href="#playground">المترجم التفاعلي</a></li>
+                    <li><a href="#targets">اللغات المدعومة</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h6>المستندات القانونية</h6>
+                <ul>
+                    <li><a href="https://github.com/mi4874270/pascalelang/blob/master/LICENSE" target="_blank">رخصة Apache 2.0</a></li>
+                    <li><a href="https://github.com/mi4874270/pascalelang" target="_blank">مستودع الكود</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 باسكاليلانغ. جميع الحقوق محفوظة. مستوحاة من مسيرة باسكال مشعلاني 🎤✨</p>
+            <div class="footer-bottom-links">
+                <a href="https://github.com/mi4874270/pascalelang" target="_blank">جيت هاب</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTarget(targetName) {
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.target-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            if (targetName === 'python') document.getElementById('tab-py').classList.add('active');
+            else if (targetName === 'javascript') document.getElementById('tab-js').classList.add('active');
+            else if (targetName === 'bash') document.getElementById('tab-bash').classList.add('active');
+            else if (targetName === 'rust') document.getElementById('tab-rust').classList.add('active');
+            
+            // Hide all code blocks
+            const codes = document.querySelectorAll('.transpile-code');
+            codes.forEach(code => {
+                code.classList.remove('active');
+                code.style.display = 'none';
+            });
+            
+            // Show corresponding code block with animation
+            const targetCode = document.getElementById('code-' + targetName);
+            targetCode.style.display = 'block';
+            setTimeout(() => {
+                targetCode.classList.add('active');
+            }, 50);
+        }
+    </script>
+</body>
+</html>

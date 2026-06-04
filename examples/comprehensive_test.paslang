@@ -1,0 +1,58 @@
+# Comprehensive Pascalelang Program
+# Inspired by the classiness and vocal range of Pascale Machaalani
+
+melhem print_album_details(name, year, views) {
+    daqet_galbi("Album: " + name);
+    daqet_galbi("Year: " + year);
+    daqet_galbi("Views in Millions: " + views);
+}
+
+melhem sahar_sahar() {
+    daqet_galbi("--- Pascale Machaalani Fan Zone ---");
+
+    # 1. Variables and Constants
+    khayala song_count = 17; # 17 studio albums released so far
+    nour_el_shams diva_name = "Pascale Machaalani";
+    daqet_galbi("Welcome to the compiler of " + diva_name);
+
+    # 2. Print Album Details
+    print_album_details("Hobbi Mesh Haky", 2017, 1.3);
+
+    # 3. Simple Loop (Sahar - staying up late!)
+    khayala hours_stayed_up = 0;
+    nour_el_shams max_hours = 3;
+    sahar (hours_stayed_up < max_hours) {
+        hours_stayed_up = hours_stayed_up + 1;
+        daqet_galbi("Staying up late listening to 'Sahar Sahar'... Hour " + hours_stayed_up);
+    }
+
+    # 4. Standard Library Abou Chedid (Math)
+    khayala number_to_round = 3.75;
+    khayala rounded = abou_chedid.sada(number_to_round);
+    daqet_galbi("Math Round (abou_chedid.sada) 3.75 -> " + rounded);
+
+    khayala neg_number = -42;
+    khayala absolute = abou_chedid.mutlaq(neg_number);
+    daqet_galbi("Math Abs (abou_chedid.mutlaq) -42 -> " + absolute);
+
+    # 5. Standard Library Haky (String operations)
+    khayala msg = "Pascale,Melhem,Watary";
+    khayala parts = haky.taqseem(msg, ",");
+    daqet_galbi("First split element: " + parts[0]);
+
+    # 6. Try-Catch (Jarrib and Samah)
+    daqet_galbi("Testing exception handling...");
+    jarrib {
+        # Check if love is indeed not just haky (talk)!
+        khayala is_love_real = akid;
+        hobbi_mesh_haky(is_love_real == akid);
+        daqet_galbi("Assertion passed: Love is authentic, not just haky!");
+
+        # Now force an error (scream!)
+        sarkha("Oh no, drama in the media! Euthanasia refused!");
+    } samah (err) {
+        daqet_galbi("Gracefully caught the drama/scream: " + err);
+    }
+
+    daqet_galbi("Program finished successfully! Class preserved.");
+}
