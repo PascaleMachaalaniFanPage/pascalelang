@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-dark: #07050d;
+    --primary-magenta: #e02e7b;
+    --primary-purple: #8b5cf6;
+    --gold: #f59e0b;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html {
+    scroll-behavior: smooth;
+    direction: rtl;
+    background-color: var(--bg-dark);
+    color: #f8fafc;
+    font-family: 'Alexandria', 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(217, 70, 239, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 60%, rgba(245, 158, 11, 0.08), transparent),
+      radial-gradient(ellipse 60% 40% at 10% 80%, rgba(139, 92, 246, 0.12), transparent);
+    background-attachment: fixed;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0816;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #33204e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b21a8;
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: rgba(18, 13, 33, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(26, 18, 48, 0.85);
+  border-color: rgba(224, 46, 123, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(224, 46, 123, 0.25);
+  transform: translateY(-2px);
+}
+
+/* Ambient glow spheres */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(100px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-shimmer {
+  animation: shimmer 2.5s infinite;
+}
