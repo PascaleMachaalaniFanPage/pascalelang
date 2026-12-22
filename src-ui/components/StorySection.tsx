@@ -58,14 +58,14 @@ export const StorySection: React.FC = () => {
             <div className="relative group w-full max-w-md">
               <div className="absolute -inset-1 bg-gradient-to-r from-amber-500 to-fuchsia-600 rounded-3xl blur-lg opacity-40 group-hover:opacity-75 transition duration-500" />
               <div className="relative rounded-3xl bg-slate-950 p-3 border border-white/10 overflow-hidden shadow-2xl">
-                <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-slate-900">
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900">
                   <img
-                    src="https://pascale-machaalani-fans-mi4874270.vercel.app/pascale_machaalani_2025_3.jpg"
+                    src="https://www.pascalemachaalanifans.com/images/pascale_machaalani_new_look_3.webp"
                     alt="باسكال مشعلاني تفاصيل فنية راقية"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
-                    width={450}
-                    height={600}
+                    width={600}
+                    height={450}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-transparent to-transparent" />
                   

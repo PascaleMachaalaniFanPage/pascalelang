@@ -85,14 +85,14 @@ export const Hero: React.FC = () => {
               <div className="relative rounded-3xl bg-slate-950 p-3 sm:p-4 border border-white/15 overflow-hidden shadow-2xl">
                 
                 {/* Visual Image with modern fetchpriority */}
-                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-900">
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-900">
                   <img
-                    src="https://pascale-machaalani-fans-mi4874270.vercel.app/pascale_machaalani_2025_2.jpg"
+                    src="https://www.pascalemachaalanifans.com/images/pascale_machaalani_new_look_4.webp"
                     alt="باسكال مشعلاني ملهمة لغة باسكاليلانغ 2025"
                     className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-700"
                     fetchPriority="high"
-                    width={500}
-                    height={625}
+                    width={600}
+                    height={450}
                   />
 
                   {/* Gradient shadow overlay at the bottom */}
