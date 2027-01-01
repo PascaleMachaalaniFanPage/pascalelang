@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://www.pascalemachaalanifans.com/projects/pascalelang",
+      "statusCode": 301
+    }
+  ]
+}
